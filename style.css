@@ -1,0 +1,407 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+body {
+    font-family: 'Parkinsans', sans-serif;
+}
+
+}
+.main-header {
+  background-color: #a3c15d; /* Esse verde oliva do print */
+  color: white;
+  padding: 10px 5%;
+}
+
+/* Alinhamento da linha superior */
+.header-top {
+  display: flex;
+  align-items: center; /* Centraliza verticalmente todo mundo */
+  justify-content: space-between;
+  padding: 5px 20px; /* Ajuste o primeiro número (cima/baixo) conforme a altura do seu Figma */
+  align-items: center;
+  padding-bottom: 10px;
+}
+
+/* Logo e Nome */
+.logo { display: flex; align-items: center; font-size: 24px; font-weight: bold; }
+.logo img { height: 70px; margin-right: 15px; /* Aumente esse valor para empurrar o texto mais para a direita e isolar o ícone na esquerda */ }
+
+/* Barra de Busca */
+.barra-de-pesquisa {
+  display: flex;
+  background: white;
+  border-radius: 10px;
+  border-color: #1C7E4D;
+  width: 40%;
+  padding: 5px;
+}
+.barra-de-pesquisa input {
+  border: none;
+  width: 100%;
+  padding: 8px;
+  outline: none;
+} 
+
+button img{
+    width: 44px;
+    height: 33px;
+}
+
+button{
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+i img {
+    width: 60%;
+    padding: 5px;
+    margin-right: 10px;
+}
+
+/* Links de Login */
+.user-actions { display: flex; align-items: center; }
+.auth-links a { color: white; text-decoration: none; font-size: 14px; }
+.divider { margin: 0 10px; }
+
+/* Menu de Navegação */
+.header-nav {
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  padding-top: 10px;
+}
+.header-nav ul {
+  display: flex;
+  justify-content: space-around; /* Distribui os itens igualmente */
+  list-style: none;
+}
+.header-nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+}
+
+/* carousel das imagens */
+.banner-carousel {
+    position: relative;
+    width: 100%;
+    height: 400px; /* Garanta que a altura está definida aqui */
+    overflow: visible; /* Mude temporariamente de 'hidden' para 'visible' */
+}
+
+/* CORREÇÃO 1: O contêiner agora ocupa 100% do espaço do banner */
+.carousel-container {
+    width: 100%;
+    height: 100%;
+}
+
+.carousel-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+}
+
+.carousel-slide.active {
+    opacity: 1;
+}
+
+/* CORREÇÃO 2 e 3: Limpeza de duplicados e foco na moça (direita) */
+.carousel-slide img {
+    width: 100%;
+    height: 100%; /* Ocupa toda a altura dos 400px */
+    object-fit: cover; /* Preenche o espaço sem distorcer */
+    object-position: right center; /* Mantém a moça e o texto da direita visíveis */
+}
+/* Estilo geral dos botões de seta */
+.carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%); /* Centraliza perfeitamente na vertical */
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 10; /* Garante que fiquem acima das imagens */
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.carousel-btn img {
+    width: 45px; /* Ajuste o tamanho da seta baseado no seu Figma */
+    height: 45px;
+    opacity: 0.8;
+}
+
+/* Posiciona a seta da esquerda e gira o ícone em 180 graus */
+.carousel-btn.prev {
+    left: 20px; /* Distância da borda esquerda */
+}
+.carousel-btn.prev img {
+    transform: rotate(180deg); /* Inverte a seta da direita para apontar para a esquerda */
+}
+
+/* Posiciona a seta da direita */
+.carousel-btn.next {
+    right: 20px; /* Distância da borda direita */
+}
+
+/* Efeito ao passar o mouse */
+.carousel-btn:hover img {
+    opacity: 1;
+    scale: 1.05; /* Dá um leve zoom clássico de botão */
+}
+
+/* Importação da fonte Carme */
+@import url('https://fonts.googleapis.com/css2?family=Carme&display=swap');
+
+.secao-lojas {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+    font-family: 'Carme', sans-serif;
+    position: relative; /* Base para posicionar a seta */
+}
+
+.bloco-titulo h2 {
+    font-size: 40px;
+    color: #000000;
+    margin-bottom: 25px;
+    font-weight: normal;
+}
+
+/* Nova moldura: esconde o que passa da largura máxima */
+.lojas-carrossel-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden; /* O segredo para não quebrar a página */
+}
+
+/* O trilho que move os cards de lugar */
+.lojas-carrossel-track {
+    display: flex; /* Alinha todos os cards em uma linha infinita */
+    gap: 24px;
+    transition: transform 0.5s ease-in-out; /* Efeito de deslizar suave */
+    width: max-content;
+}
+
+/* O Card Individual mantém o estilo, mas com tamanho fixo para o cálculo do carrossel */
+.card-loja {
+    border: 2px solid #bfaeb2;
+    background-color: #ffffff;
+    padding: 16px;
+    text-align: center;
+    box-sizing: border-box;
+    /* Calcula a largura para caber exatamente 3 cards considerando o gap */
+    width: calc((1200px - 40px - 48px) / 3); 
+}
+
+/* Ajuste para telas menores (Responsividade do tamanho do card) */
+@media (max-width: 1200px) {
+    .card-loja {
+        width: calc((100vw - 40px - 48px) / 3);
+    }
+}
+
+.loja-foto {
+    width: 100%;
+    height: 190px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.loja-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.loja-texto h3 {
+    font-size: 30px;
+    color: #1a1a1a;
+    margin: 10px 0 2px 0;
+    font-weight: normal;
+}
+
+.loja-texto p {
+    font-size: 20px;
+    color: #555555;
+    margin: 0 0 18px 0;
+}
+
+.btn-detalhes-loja {
+    display: inline-block;
+    background-color: #4a4e69;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 8px 32px;
+    border: 2px solid #8cb644;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+    transition: all 0.2s ease;
+}
+
+/* Estilização da Seta Flutuante na Direita */
+.btn-carrossel-next {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 10;
+    padding: 0;
+}
+
+.btn-carrossel-next img {
+    width: 45px; /* Tamanho da bolinha da seta */
+    height: 45px;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+}
+
+.btn-carrossel-next:hover img {
+    opacity: 1;
+}
+
+.bloco-rodape {
+    text-align: right;
+    margin-top: 15px;
+}
+
+.link-ver-tudo {
+    color: #000000;
+    text-decoration: none;
+    font-size: 25px;
+}
+
+/* PARTE DOS DESTAQUES */
+.secao-destaques {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+    font-family: 'Carme', sans-serif;
+    position: relative; /* Base para posicionar a seta */
+}
+
+.bloco-titulo h2 {
+    font-size: 40px;
+    color: #000000;
+    margin-bottom: 25px;
+    font-weight: normal;
+}
+
+/* Nova moldura: esconde o que passa da largura máxima */
+.destaques-carrossel-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden; /* O segredo para não quebrar a página */
+}
+
+/* O trilho que move os cards de lugar */
+.destaques-carrossel-track {
+    display: flex; /* Alinha todos os cards em uma linha infinita */
+    gap: 24px;
+    transition: transform 0.5s ease-in-out; /* Efeito de deslizar suave */
+    width: max-content;
+}
+
+/* O Card Individual mantém o estilo, mas com tamanho fixo para o cálculo do carrossel */
+.card-produto {
+    border: 2px solid #bfaeb2;
+    background-color: #ffffff;
+    padding: 16px;
+    text-align: center;
+    box-sizing: border-box;
+    /* Calcula a largura para caber exatamente 3 cards considerando o gap */
+    width: calc((1200px - 40px - 48px) / 3); 
+}
+
+/* Ajuste para telas menores (Responsividade do tamanho do card) */
+@media (max-width: 1200px) {
+    .card-produto {
+        width: calc((100vw - 40px - 48px) / 3);
+    }
+}
+
+.produto-foto {
+    width: 100%;
+    height: 190px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.produto-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.produto-texto h3 {
+    font-size: 30px;
+    color: #1a1a1a;
+    margin: 10px 0 2px 0;
+    font-weight: normal;
+}
+
+.produto-texto p {
+    font-size: 20px;
+    color: #555555;
+    margin: 0 0 18px 0;
+}
+
+.btn-detalhes-loja {
+    display: inline-block;
+    background-color: #4a4e69;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 8px 32px;
+    border: 2px solid #8cb644;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+    transition: all 0.2s ease;
+}
+
+/* Estilização da Seta Flutuante na Direita */
+.btn-carrossel-next {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 10;
+    padding: 0;
+}
+
+.btn-carrossel-next img {
+    width: 45px; /* Tamanho da bolinha da seta */
+    height: 45px;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+}
+
+.btn-carrossel-next:hover img {
+    opacity: 1;
+}
+
+.bloco-rodape {
+    text-align: right;
+    margin-top: 15px;
+}
+
+.link-ver-tudo {
+    color: #000000;
+    text-decoration: none;
+    font-size: 25px;
+}

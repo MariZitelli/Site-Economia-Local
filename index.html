@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FeitoAqui</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Parkinsans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Carme&display=swap" rel="stylesheet">
+</head>
+
+        <!-- Aqui é a div do cabeçalho e da logo-->
+        <header class="main-header">
+  <div class="header-top">
+    <div class="logo">
+      <img src="exemplo_logo-removebg-preview.png" alt="FeitoAqui">
+      <h1>FeitoAqui</h1>
+    </div>
+    
+    <!--Ainda no cabeçalho ta a barra de pesquisa-->
+    <div class="barra-de-pesquisa">
+      <input type="text" placeholder="Pesquisar...">
+      <button type="submit"> 
+    <img src="Group 1.png" alt="Buscar">
+      </button>
+    </div>
+
+    <!--Parte de cadastro e login do header--> 
+    <div class="user-actions">
+      <i class="user-icon"><img src="Group 2.png" alt=""></i> <!--essa é a imagem do icone de cadastro-->
+      <div class="auth-links">
+        <a href="#">cadastre-se</a>
+        <span class="divider">|</span>
+        <a href="#">fazer login</a>
+      </div>
+    </div>
+  </div>
+
+  <nav class="header-nav">
+    <ul>
+      <li><a href="#">Início</a></li>
+      <li><a href="#">Destaques</a></li>
+      <li class="dropdown">
+        <a href="#">Categorias <span>⌄</span></a>
+      </li>
+      <li class="dropdown">
+        <a href="#">Minha Conta <span>⌄</span></a>
+      </li>
+      <li><a href="#">Sobre</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main> <!--Conteudo principal da página-->
+  <section class="banner-carousel">
+    <div class="carousel-container">
+        <div class="carousel-slide active">
+            <img src="Group 13.png" alt="A vitrine da sua cidade">
+        </div>
+        
+        <div class="carousel-slide">
+            <img src="image 21.png" alt="Cadastre seu negócio local">
+        </div>
+    </div>
+
+    <button class="carousel-btn prev" onclick="changeSlide(-1)">
+        <img src="arrow-right-circle.png" alt="Anterior">
+    </button>
+    
+    <button class="carousel-btn next" onclick="changeSlide(1)">
+        <img src="arrow-right-circle.png" alt="Próximo">
+    </button>
+
+    <div class="carousel-dots">
+        <span class="dot active" onclick="currentSlide(0)"></span>
+        <span class="dot" onclick="currentSlide(1)"></span> <!--Aqui acaba a parte do carousel-->
+
+
+
+
+
+
+
+
+         <!--Aqui começa a parte de vitrine dos DESTAQUES-->
+        <section class="secao-destaques">
+  
+  <div class="bloco-titulo">
+    <h2>Destaques Locais</h2>
+  </div>
+
+  <div class="destaques-carrossel-wrapper">
+    
+    <div class="destaques-carrossel-track" id="carrosselTrack">
+      
+      <div class="card-produto">
+        <div class="produto-foto"><img src="kit fofo.png" alt="kit fofo"></div>
+        <div class="produto-texto">
+          <h3>Kit fofo volta as aulas cor pink</h3>
+          <p>Literart</p>
+          <a href="#" class="btn-detalhes-loja">DETALHES</a>
+        </div>
+      </div>
+
+      <div class="card-produto">
+        <div class="produto-foto"><img src="caneca padrinhos.png" alt="ArtPop"></div>
+        <div class="produto-texto">
+          <h3>Canecas Padrinhos Casamento</h3>
+          <p>ArtPop</p>
+          <a href="#" class="btn-detalhes-loja">DETALHES</a>
+        </div>
+      </div>
+
+      <div class="card-produto">
+        <div class="produto-foto"><img src="velinhas.png" alt="velas 15 anos"></div>
+        <div class="produto-texto">
+          <h3>Vela lembrancinha 15 anos</h3>
+          <p>Studio das Velas</p>
+          <a href="#" class="btn-detalhes-loja">DETALHES</a>
+        </div>
+      </div>
+
+      <div class="card-produto">
+        <div class="produto-foto"><img src="laco-cruzado-de-croche.png" alt="Literart"></div>
+        <div class="produto-texto">
+          <h3>Laço de Crochê infantil 3 cores</h3>
+          <p>Crochê da Cida</p>
+          <a href="#" class="btn-detalhes-loja">DETALHES</a>
+        </div>
+      </div>
+
+      <div class="card-produto">
+        <div class="produto-foto"><img src="bolo-no-pote-floresta-negra.jpg" alt="ArtPop"></div>
+        <div class="produto-texto">
+          <h3>Bolo de pote (Floresta Negra)</h3>
+          <p>Doceria da Sônia</p>
+          <a href="#" class="btn-detalhes-loja">DETALHES</a>
+        </div>
+      </div>
+
+    </div>
+
+    <button class="btn-carrossel-next" id="btnNext">
+      <img src="arrow-right-circle.png" alt="Próximo">
+    </button>
+  </div>
+
+  <div class="bloco-rodape">
+    <a href="#" class="link-ver-tudo">ver tudo</a>
+  </div>
+
+  <div class="lojas-carrossel-wrapper">
+    
+    <button class="btn-carrossel-prev" id="btnPrev">
+      <img src="arrow-right-circle.png" alt="Anterior">
+    </button>
+
+    <div class="lojas-carrossel-track" id="carrosselTrack">
+      </div>
+
+    <button class="btn-carrossel-next" id="btnNext">
+      <img src="arrow-right-circle.png" alt="Próximo">
+    </button>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+ <!--Aqui começa a parte da vitrine LOJAS-->
+ <section class="secao-lojas">
+  
+  <div class="bloco-titulo">
+    <h2>Tudo em um só lugar</h2>
+  </div>
+
+  <div class="lojas-carrossel-wrapper">
+    
+    <div class="lojas-carrossel-track" id="carrosselTrack">
+      
+      <div class="card-loja">
+        <div class="loja-foto"><img src="literart_foto.png" alt="Literart"></div>
+        <div class="loja-texto">
+          <h3>Literart</h3>
+          <p>(Papelaria)</p>
+          <a href="#" class="btn-detalhes-loja">DETALHES</a>
+        </div>
+      </div>
+
+      <div class="card-loja">
+        <div class="loja-foto"><img src="foto_artpop.png" alt="ArtPop"></div>
+        <div class="loja-texto">
+          <h3>ArtPop</h3>
+          <p>(Canecas Personalizadas)</p>
+          <a href="#" class="btn-detalhes-loja">DETALHES</a>
+        </div>
+      </div>
+
+      <div class="card-loja">
+        <div class="loja-foto"><img src="foto_atelieadriana.png" alt="Ateliê Adriana"></div>
+        <div class="loja-texto">
+          <h3>Ateliê Adriana</h3>
+          <p>(Nail Designer)</p>
+          <a href="#" class="btn-detalhes-loja">DETALHES</a>
+        </div>
+      </div>
+
+      <div class="card-loja">
+        <div class="loja-foto"><img src="literart_foto.png" alt="Literart"></div>
+        <div class="loja-texto">
+          <h3>Literart 2</h3>
+          <p>(Papelaria)</p>
+          <a href="#" class="btn-detalhes-loja">DETALHES</a>
+        </div>
+      </div>
+
+      <div class="card-loja">
+        <div class="loja-foto"><img src="foto_artpop.png" alt="ArtPop"></div>
+        <div class="loja-texto">
+          <h3>ArtPop 2</h3>
+          <p>(Canecas Personalizadas)</p>
+          <a href="#" class="btn-detalhes-loja">DETALHES</a>
+        </div>
+      </div>
+
+    </div>
+
+    <button class="btn-carrossel-next" id="btnNext">
+      <img src="arrow-right-circle.png" alt="Próximo">
+    </button>
+  </div>
+
+  <div class="bloco-rodape">
+    <a href="#" class="link-ver-tudo">ver tudo</a>
+  </div>
+
+  <div class="lojas-carrossel-wrapper">
+    
+    <button class="btn-carrossel-prev" id="btnPrev">
+      <img src="arrow-right-circle.png" alt="Anterior">
+    </button>
+
+    <div class="lojas-carrossel-track" id="carrosselTrack">
+      </div>
+
+    <button class="btn-carrossel-next" id="btnNext">
+      <img src="arrow-right-circle.png" alt="Próximo">
+    </button>
+  </div>
+
+</section>
+
+         
+</main>
+<body>
+  <script src="economia_local.js"></script>
+</body>
+</html>
